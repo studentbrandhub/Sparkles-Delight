@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparkles Delight • Delicious Meals & Sparkling Spaces</title>
+  <meta name="description" content="Sparkles Delight provides reliable home and hospitality services: delicious meals, sweet treats, and sparkling spaces." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1e7d43;
+      --green-2: #229b59;
+      --green-3: #1f6a3f;
+      --white: #ffffff;
+      --gray-100: #f7fafc;
+      --gray-200: #edf2f7;
+      --gray-600: #4a5568;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1f2937;
+      background: #fff;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(30, 126, 67, 0.12);
+    }
+
+    .container {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .nav__brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: var(--green-3);
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 1.25rem;
+      font-weight: 500;
+    }
+
+    .nav__links a {
+      padding: 0.35rem 0.35rem;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav__links a:hover {
+      background: rgba(30, 126, 67, 0.12);
+      color: var(--green-3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(30, 126, 67, 0.18);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(30, 126, 67, 0.24);
+    }
+
+    .btn--secondary {
+      background: rgba(30, 126, 67, 0.08);
+      border-color: rgba(30, 126, 67, 0.25);
+      color: var(--green-3);
+    }
+
+    .btn--secondary:hover {
+      background: rgba(30, 126, 67, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 0 4rem;
+      background: linear-gradient(135deg, rgba(30, 126, 67, 0.07), rgba(255, 255, 255, 0.95));
+    }
+
+    .hero__inner {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero__eyebrow {
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-3);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin: 0;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .hero__subtitle {
+      margin: 1rem auto 1.5rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      font-weight: 500;
+      color: var(--gray-600);
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    .hero__actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(30, 126, 67, 0.12);
+    }
+
+    .section__title {
+      text-align: center;
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    .section__text {
+      max-width: 760px;
+      margin: 0 auto;
+      line-height: 1.75;
+      color: var(--gray-600);
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 126, 67, 0.12);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(34, 155, 89, 0.22), transparent 60%);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(30, 126, 67, 0.2);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card__title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      color: var(--green-3);
+    }
+
+    .card__text {
+      margin: 0;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .contact-grid__text {
+      max-width: 620px;
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 126, 67, 0.25);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--green-3);
+      font-weight: 600;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+
+    .social a:hover {
+      background: rgba(30, 126, 67, 0.12);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      padding: 2.75rem 0;
+      background: #f9fafb;
+      color: var(--gray-600);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .footer__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.25rem 0 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer__list li {
+      display: inline;
+    }
+
+    .footer__list a {
+      color: var(--green-3);
+      font-weight: 600;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .section-image {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .section-image img {
+      width: min(100%, 720px);
+      height: auto;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav__toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      padding: 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .nav__toggle:focus,
+    .nav__toggle:hover {
+      background: rgba(30, 126, 67, 0.12);
+    }
+
+    .nav__toggle-icon {
+      display: block;
+      width: 1.75rem;
+      height: 0.2rem;
+      background: var(--green-3);
+      position: relative;
+    }
+
+    .nav__toggle-icon::before,
+    .nav__toggle-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--green-3);
+      transition: transform 180ms ease;
+    }
+
+    .nav__toggle-icon::before {
+      top: -0.55rem;
+    }
+
+    .nav__toggle-icon::after {
+      top: 0.55rem;
+    }
+
+    .nav-header.nav--open .nav__toggle-icon {
+      background: transparent;
+    }
+
+    .nav-header.nav--open .nav__toggle-icon::before {
+      transform: rotate(45deg) translate(2px, 2px);
+    }
+
+    .nav-header.nav--open .nav__toggle-icon::after {
+      transform: rotate(-45deg) translate(2px, -2px);
+    }
+
+    @media (max-width: 768px) {
+      .nav__links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 1.5rem;
+        left: 1.5rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 18px;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+        flex-direction: column;
+        gap: 1rem;
+        z-index: 9;
+      }
+
+      .nav-header.nav--open .nav__links {
+        display: flex;
+      }
+
+      .nav__links a {
+        padding: 0.75rem 1rem;
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      .nav__toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+
+      .hero__title {
+        font-size: clamp(2.2rem, 6vw, 3.25rem);
+      }
+
+      .hero__subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+      }
+
+      .section__title {
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+      }
+
+      .section__text {
+        padding: 0 1rem;
+      }
+
+      .cards {
+        gap: 1.25rem;
+      }
+
+      .card {
+        padding: 1.6rem;
+      }
+
+      .contact-grid {
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-header">
+    <div class="container nav">
+      <a href="#hero" class="nav__brand">Sparkles Delight</a>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav__toggle-icon"></span>
+      </button>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Book</a>
+        <a href="#social">Follow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" aria-label="Hero section">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Sparkles Delight</p>
+        <h1 class="hero__title">Delicious Meals • Sweet Treats • Sparkling Spaces</h1>
+        <p class="hero__subtitle">
+          Experience reliable home and hospitality services that bring delicious meals, fresh pastries, and spotless spaces to your home or events.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#services">View Services</a>
+          <a class="btn btn--secondary" href="https://wa.me/2348059372241" target="_blank" rel="noopener noreferrer">
+            Contact on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" aria-labelledby="about-title">
+      <h2 id="about-title" class="section__title">About Sparkles Delight</h2>
+      <p class="section__text">
+        Sparkles Delight is dedicated to providing dependable home and hospitality services with excellence and care. From delicious homemade meals to fresh pastries and professional cleaning services, we ensure quality, reliability, and satisfaction for every client.
+      </p>
+    </section>
+
+    <section id="services" class="container" aria-labelledby="services-title">
+      <h2 id="services-title" class="section__title">Our Services</h2>
+      <div class="cards">
+        <article class="card">
+          <h3 class="card__title">Cooking Services</h3>
+          <p class="card__text">
+            Preparation of delicious homemade meals for homes, events, and special occasions.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Confectionery</h3>
+          <p class="card__text">
+            Freshly baked pastries, cupcakes, and sweet treats made with quality ingredients.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3 class="card__title">Cleaning Services</h3>
+          <p class="card__text">
+            Professional home and space cleaning services that keep environments neat, fresh, and sparkling.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-image">
+      <img src="S1.jpeg" alt="Sparkles Delight services" />
+    </div>
+
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section__title">Book Our Services</h2>
+      <div class="contact-grid">
+        <div class="contact-grid__text">
+          <p class="section__text">
+            Need cooking, pastries, or cleaning services? Contact us directly on WhatsApp to make inquiries or bookings.
+          </p>
+        </div>
+        <div>
+          <a class="btn btn--primary" href="https://wa.me/2348059372241" target="_blank" rel="noopener noreferrer">
+            Contact on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="social" class="container" aria-labelledby="social-title">
+      <h2 id="social-title" class="section__title">Follow Us</h2>
+      <p class="section__text">Stay connected for menu updates, special offers, and behind-the-scenes moments.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/securetheconnect8" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">📸</span>
+          <span>Instagram</span>
+        </a>
+        <a href="https://wa.me/2348059372241" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">💬</span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Powered by Student Brand Hub</p>
+      <ul class="footer__list">
+        <li>Courtesy: LFM</li>
+        <li>Sponsored by Salamdev 👨‍💻</li>
+      </ul>
+      <p>
+        <small>
+          WhatsApp: <a href="https://wa.me/2348059372241" target="_blank" rel="noopener noreferrer">08059372241</a>
+        </small>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const navHeader = document.querySelector('.nav-header');
+    const toggle = document.querySelector('.nav__toggle');
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      navHeader.classList.toggle('nav--open');
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.nav__links a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navHeader.classList.remove('nav--open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
